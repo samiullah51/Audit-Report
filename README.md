@@ -16,6 +16,35 @@
 
 ---
 
+
+### Audit status
+
+- **Investigation**
+
+---
+
+## Critical Blockers To Flag 
+
+1. **Missing `service.yaml`** - cannot verify Cloud Run memory fix (`1024Mi`) and runtime limits.
+2. **Missing YAML tool definitions** - cannot complete mandatory tool-logic audit path.
+3. **Missing upload function source (`get_upload_url`)** - cannot verify `userId` path isolation requirement.
+4. **Persona compliance unproven** against strict `GenerativeModel(system_instruction=raw_playbook)` criterion.
+
+---
+
+## Requested Access / Artifacts Needed 
+
+- Cloud Run deployment config/manifests (or direct revision spec export).
+- Source for `get_upload_url` function.
+- YAML tool-definition files
+- GCP console access for:
+  - Cloud Run service settings (memory/CPU/timeout),
+  - Vertex AI datastores status,
+  - GCS bucket folder audit,
+  - IAM/service-account role verification.
+
+---
+
 ## Audit Matrix (Working / Broken / Missing / Needs Investigation)
 
 | Area                                                              | Status                                     | Risk   | Notes                                                                                                                                                               |
@@ -288,30 +317,4 @@ YOUR JOB: Analyze images and synthesize vault intelligence.
 3. NEVER say "I can see...", "The photo shows...", or describe visual content.
 ```
 
-### Audit status
 
-- **Needs Investigation**
-
----
-
-## Critical Blockers To Flag Same Day
-
-1. **Missing `service.yaml`** - cannot verify Cloud Run memory fix (`1024Mi`) and runtime limits.
-2. **Missing YAML tool definitions** - cannot complete mandatory tool-logic audit path.
-3. **Missing upload function source (`get_upload_url`)** - cannot verify `userId` path isolation requirement.
-4. **Persona compliance unproven** against strict `GenerativeModel(system_instruction=raw_playbook)` criterion.
-
----
-
-## Requested Access / Artifacts Needed To Close Phase 1
-
-- Cloud Run deployment config/manifests (or direct revision spec export).
-- Source for `get_upload_url` function.
-- YAML tool-definition files (if maintained outside this repo).
-- GCP console access for:
-  - Cloud Run service settings (memory/CPU/timeout),
-  - Vertex AI datastores status,
-  - GCS bucket folder audit,
-  - IAM/service-account role verification.
-
----
